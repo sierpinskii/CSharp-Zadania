@@ -1,0 +1,65 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        int[] tablica = new int[10];
+
+        Console.WriteLine("Podaj 10 liczb całkowitych (po każdej naciśnij Enter):");
+        for (int i = 0; i < tablica.Length; i++)
+        {
+            tablica[i] = int.Parse(Console.ReadLine());
+        }
+
+        // 1. Wyświetlenie wszystkich elementów
+        Console.WriteLine("\nElementy tablicy:");
+        for (int i = 0; i < tablica.Length; i++)
+        {
+            Console.Write(tablica[i] + " ");
+        }
+        Console.WriteLine();
+
+        // 2. Suma, max, min, indeks max
+        int suma = 0;
+        int max = tablica[0];
+        int min = tablica[0];
+        int indeksMax = 0;
+
+        for (int i = 0; i < tablica.Length; i++)
+        {
+            suma += tablica[i];
+
+            if (tablica[i] > max)
+            {
+                max = tablica[i];
+                indeksMax = i;
+            }
+
+            if (tablica[i] < min)
+            {
+                min = tablica[i];
+            }
+        }
+
+        // 3. Średnia (rzutowanie na double, żeby nie ucięło ułamka)
+        double srednia = (double)suma / tablica.Length;
+
+        Console.WriteLine("\nSuma: " + suma);
+        Console.WriteLine("Średnia: " + srednia);
+        Console.WriteLine("Największa liczba: " + max);
+        Console.WriteLine("Najmniejsza liczba: " + min);
+        Console.WriteLine("Indeks największej liczby: " + indeksMax);
+
+        // 6. Liczby większe od średniej
+        Console.WriteLine("\nLiczby większe od średniej:");
+        for (int i = 0; i < tablica.Length; i++)
+        {
+            if (tablica[i] > srednia)
+            {
+                Console.Write(tablica[i] + " ");
+            }
+        }
+        Console.WriteLine();
+    }
+}
