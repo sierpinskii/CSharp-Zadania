@@ -1,0 +1,84 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        int[,] macierz = new int[4, 4];
+
+        Console.WriteLine("Podaj 16 liczb całkowitych do macierzy 4x4 (po każdej naciśnij Enter):");
+        for (int w = 0; w < 4; w++)
+        {
+            for (int k = 0; k < 4; k++)
+            {
+                macierz[w, k] = int.Parse(Console.ReadLine());
+            }
+        }
+
+        Console.WriteLine("\nTablica:");
+        for (int w = 0; w < 4; w++)
+        {
+            for (int k = 0; k < 4; k++)
+            {
+                Console.Write(macierz[w, k] + "\t");
+            }
+            Console.WriteLine();
+        }
+
+        int sumaWszystkich = 0;
+        int max = macierz[0, 0];
+        int parzyste = 0;
+        int nieparzyste = 0;
+
+        for (int w = 0; w < 4; w++)
+        {
+            for (int k = 0; k < 4; k++)
+            {
+                int liczba = macierz[w, k];
+                sumaWszystkich += liczba;
+
+                if (liczba > max)
+                {
+                    max = liczba;
+                }
+
+                if (liczba % 2 == 0)
+                {
+                    parzyste++;
+                }
+                else
+                {
+                    nieparzyste++;
+                }
+            }
+        }
+
+        Console.WriteLine("\nSuma wszystkich elementów: " + sumaWszystkich);
+
+        Console.WriteLine();
+        for (int w = 0; w < 4; w++)
+        {
+            int sumaWiersza = 0;
+            for (int k = 0; k < 4; k++)
+            {
+                sumaWiersza += macierz[w, k];
+            }
+            Console.WriteLine("Suma wiersza " + (w + 1) + ": " + sumaWiersza);
+        }
+
+        Console.WriteLine();
+        for (int k = 0; k < 4; k++)
+        {
+            int sumaKolumny = 0;
+            for (int w = 0; w < 4; w++)
+            {
+                sumaKolumny += macierz[w, k];
+            }
+            Console.WriteLine("Suma kolumny " + (k + 1) + ": " + sumaKolumny);
+        }
+
+        Console.WriteLine("\nNajwiększy element: " + max);
+        Console.WriteLine("Liczby parzyste: " + parzyste);
+        Console.WriteLine("Liczby nieparzyste: " + nieparzyste);
+    }
+}
