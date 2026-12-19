@@ -1,0 +1,52 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        int[] tablica = new int[10];
+
+        Console.WriteLine("Podaj 10 liczb całkowitych (po każdej naciśnij Enter):");
+        for (int i = 0; i < tablica.Length; i++)
+        {
+            tablica[i] = int.Parse(Console.ReadLine());
+        }
+
+        // 1. Tablica przed sortowaniem
+        Console.WriteLine("\nTablica przed sortowaniem:");
+        for (int i = 0; i < tablica.Length; i++)
+        {
+            Console.Write(tablica[i] + " ");
+        }
+        Console.WriteLine();
+
+        // 2. Sortowanie bąbelkowe rosnąco
+        for (int i = 0; i < tablica.Length - 1; i++)
+        {
+            for (int j = 0; j < tablica.Length - 1 - i; j++)
+            {
+                if (tablica[j] > tablica[j + 1])
+                {
+                    int temp = tablica[j];
+                    tablica[j] = tablica[j + 1];
+                    tablica[j + 1] = temp;
+                }
+            }
+        }
+
+        Console.WriteLine("\nTablica po sortowaniu rosnącym:");
+        for (int i = 0; i < tablica.Length; i++)
+        {
+            Console.Write(tablica[i] + " ");
+        }
+        Console.WriteLine();
+
+        // 3. Wyświetlenie malejąco (wystarczy przejść posortowaną tablicę od końca)
+        Console.WriteLine("\nTablica po sortowaniu malejącym:");
+        for (int i = tablica.Length - 1; i >= 0; i--)
+        {
+            Console.Write(tablica[i] + " ");
+        }
+        Console.WriteLine();
+    }
+}
