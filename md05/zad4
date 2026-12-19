@@ -1,0 +1,83 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        int[] tablica = new int[12];
+        bool[] sprawdzono = new bool[12]; 
+        
+        Console.WriteLine("Podaj 12 liczb całkowitych (po każdej naciśnij Enter):");
+        for (int i = 0; i < tablica.Length; i++)
+        {
+            tablica[i] = int.Parse(Console.ReadLine());
+        }
+
+        Console.WriteLine("\nTablica:");
+        for (int i = 0; i < tablica.Length; i++)
+        {
+            Console.Write(tablica[i] + " ");
+        }
+        Console.WriteLine();
+
+        int ileUnikalnych = 0;
+
+        Console.WriteLine("\nPowtarzające się liczby:");
+        for (int i = 0; i < tablica.Length; i++)
+        {
+            if (sprawdzono[i])
+            {
+                continue;
+            }
+
+            int licznik = 1;
+            for (int j = i + 1; j < tablica.Length; j++)
+            {
+                if (tablica[i] == tablica[j])
+                {
+                    licznik++;
+                    sprawdzono[j] = true;
+                }
+            }
+
+            if (licznik > 1)
+            {
+                Console.WriteLine(tablica[i] + " - " + licznik + " razy");
+            }
+            else
+            {
+                ileUnikalnych++;
+            }
+        }
+
+        int[] unikalne = new int[ileUnikalnych];
+        int indeksUnikalnych = 0;
+
+        for (int i = 0; i < tablica.Length; i++)
+        {
+            int licznik = 0;
+            for (int j = 0; j < tablica.Length; j++)
+            {
+                if (tablica[i] == tablica[j])
+                {
+                    licznik++;
+                }
+            }
+
+            if (licznik == 1)
+            {
+                unikalne[indeksUnikalnych] = tablica[i];
+                indeksUnikalnych++;
+            }
+        }
+
+        Console.WriteLine("\nLiczba unikalnych elementów: " + ileUnikalnych);
+
+        Console.WriteLine("\nLiczby występujące tylko raz:");
+        for (int i = 0; i < unikalne.Length; i++)
+        {
+            Console.Write(unikalne[i] + " ");
+        }
+        Console.WriteLine();
+    }
+}
