@@ -12,7 +12,6 @@ class Program
             tablica[i] = int.Parse(Console.ReadLine());
         }
 
-        // 1. Tablica przed sortowaniem
         Console.WriteLine("\nTablica przed sortowaniem:");
         for (int i = 0; i < tablica.Length; i++)
         {
@@ -20,7 +19,6 @@ class Program
         }
         Console.WriteLine();
 
-        // 2. Sortowanie bąbelkowe rosnąco
         for (int i = 0; i < tablica.Length - 1; i++)
         {
             for (int j = 0; j < tablica.Length - 1 - i; j++)
@@ -41,7 +39,6 @@ class Program
         }
         Console.WriteLine();
 
-        // 3. Wyświetlenie malejąco (wystarczy przejść posortowaną tablicę od końca)
         Console.WriteLine("\nTablica po sortowaniu malejącym:");
         for (int i = tablica.Length - 1; i >= 0; i--)
         {
