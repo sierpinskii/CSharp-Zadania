@@ -1,0 +1,15 @@
+while (true) {
+    let maxWysokosc = -1;
+    let indeksMax = 0;
+
+    for (let i = 0; i < 8; i++) {
+        const mountainH = parseInt(readline());
+
+        if (mountainH > maxWysokosc) {
+            maxWysokosc = mountainH;
+            indeksMax = i;
+        }
+    }
+
+    console.log(indeksMax);
+}
