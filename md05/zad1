@@ -12,7 +12,6 @@ class Program
             tablica[i] = int.Parse(Console.ReadLine());
         }
 
-        // 1. Wyświetlenie wszystkich elementów
         Console.WriteLine("\nElementy tablicy:");
         for (int i = 0; i < tablica.Length; i++)
         {
@@ -20,7 +19,6 @@ class Program
         }
         Console.WriteLine();
 
-        // 2. Suma, max, min, indeks max
         int suma = 0;
         int max = tablica[0];
         int min = tablica[0];
@@ -42,7 +40,6 @@ class Program
             }
         }
 
-        // 3. Średnia (rzutowanie na double, żeby nie ucięło ułamka)
         double srednia = (double)suma / tablica.Length;
 
         Console.WriteLine("\nSuma: " + suma);
@@ -51,7 +48,6 @@ class Program
         Console.WriteLine("Najmniejsza liczba: " + min);
         Console.WriteLine("Indeks największej liczby: " + indeksMax);
 
-        // 6. Liczby większe od średniej
         Console.WriteLine("\nLiczby większe od średniej:");
         for (int i = 0; i < tablica.Length; i++)
         {
